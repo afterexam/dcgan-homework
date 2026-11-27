@@ -1,0 +1,93 @@
+{
+ "config": {
+  "tag": "exp4_sig_mismatch",
+  "g_end": "sigmoid",
+  "norm": "05",
+  "d_extra_sigmoid": false,
+  "epochs": 10,
+  "batch": 128,
+  "seed": 42
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "D_loss_per_batch": 0.08,
+   "G_loss_per_batch": 3.3785,
+   "D_loss_per_sample": 0.08,
+   "G_loss_per_sample": 3.3776,
+   "sec": 23.0
+  },
+  {
+   "epoch": 2,
+   "D_loss_per_batch": 0.0033,
+   "G_loss_per_batch": 5.8939,
+   "D_loss_per_sample": 0.0033,
+   "G_loss_per_sample": 5.8935,
+   "sec": 22.9
+  },
+  {
+   "epoch": 3,
+   "D_loss_per_batch": 0.0009,
+   "G_loss_per_batch": 7.0638,
+   "D_loss_per_sample": 0.0009,
+   "G_loss_per_sample": 7.0636,
+   "sec": 22.9
+  },
+  {
+   "epoch": 4,
+   "D_loss_per_batch": 0.0004,
+   "G_loss_per_batch": 7.8156,
+   "D_loss_per_sample": 0.0004,
+   "G_loss_per_sample": 7.8155,
+   "sec": 23.0
+  },
+  {
+   "epoch": 5,
+   "D_loss_per_batch": 0.0002,
+   "G_loss_per_batch": 8.3838,
+   "D_loss_per_sample": 0.0002,
+   "G_loss_per_sample": 8.3837,
+   "sec": 22.9
+  },
+  {
+   "epoch": 6,
+   "D_loss_per_batch": 0.0002,
+   "G_loss_per_batch": 8.8512,
+   "D_loss_per_sample": 0.0002,
+   "G_loss_per_sample": 8.8511,
+   "sec": 23.1
+  },
+  {
+   "epoch": 7,
+   "D_loss_per_batch": 0.0001,
+   "G_loss_per_batch": 9.2752,
+   "D_loss_per_sample": 0.0001,
+   "G_loss_per_sample": 9.2751,
+   "sec": 23.1
+  },
+  {
+   "epoch": 8,
+   "D_loss_per_batch": 0.0001,
+   "G_loss_per_batch": 9.6561,
+   "D_loss_per_sample": 0.0001,
+   "G_loss_per_sample": 9.656,
+   "sec": 23.1
+  },
+  {
+   "epoch": 9,
+   "D_loss_per_batch": 0.0,
+   "G_loss_per_batch": 10.0015,
+   "D_loss_per_sample": 0.0,
+   "G_loss_per_sample": 10.0014,
+   "sec": 23.1
+  },
+  {
+   "epoch": 10,
+   "D_loss_per_batch": 0.0,
+   "G_loss_per_batch": 10.3231,
+   "D_loss_per_sample": 0.0,
+   "G_loss_per_sample": 10.323,
+   "sec": 23.1
+  }
+ ]
+}
