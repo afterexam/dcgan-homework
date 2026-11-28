@@ -3,12 +3,13 @@
 统一口径：seed=42, batch=128, MNIST, 10 epoch（实验5为 3 epoch 短对照）。
 所有产物写 /kaggle/working/results/<tag>/，并打一个总 zip。
 """
-import json, os, random, time, zipfile
+import json, logging, os, random, time, zipfile
 import torch, torch.nn as nn, torch.optim as optim
 import torchvision, torchvision.transforms as T
 from torch.utils.data import DataLoader
 from torchvision.utils import save_image
 
+logging.basicConfig(level=logging.INFO, format="%(message)s")
 SEED, BATCH, LATENT = 42, 128, 100
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -81,22 +82,23 @@ def run(tag, epochs, g_end="tanh", norm="05", d_extra_sigmoid=False):
              "D_loss_per_sample": round(sumD_s / n_total, 4), "G_loss_per_sample": round(sumG_s / n_total, 4),
              "sec": round(time.time() - t0, 1)}
         metrics["epochs"].append(m)
-        json.dump(metrics, open(os.path.join(out, "metrics.json"), "w"), ensure_ascii=False, indent=1)
-        print(json.dumps(m), flush=True)
+        with open(os.path.join(out, "metrics.json"), "w", encoding="utf-8") as f:
+            json.dump(metrics, f, ensure_ascii=False, indent=1)
+        logging.info(json.dumps(m))
     torch.save({"G": G.state_dict(), "D": D.state_dict(), "fixed_z": fixed_z, "metrics": metrics},
                os.path.join(out, "final.pt"))
     return metrics
 
-print("device:", device, flush=True)
+logging.info("device: %s", device)
 run("baseline", 10, g_end="tanh", norm="05")
 run("exp4_sig_matched", 10, g_end="sigmoid", norm="01")
 run("exp4_sig_mismatch", 10, g_end="sigmoid", norm="05")
 run("exp5_D_extra_sigmoid", 3, g_end="tanh", norm="05", d_extra_sigmoid=True)
-print("ALL_DONE", flush=True)
+logging.info("ALL_DONE")
 
 with zipfile.ZipFile("/kaggle/working/dcgan_results.zip", "w", zipfile.ZIP_STORED) as z:
     for root, _, files in os.walk("/kaggle/working/results"):
         for f in files:
             p = os.path.join(root, f)
             z.write(p, os.path.relpath(p, "/kaggle/working"))
-print("ZIPPED", flush=True)
+logging.info("ZIPPED")

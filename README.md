@@ -20,7 +20,8 @@
 - `DCGAN_作业要求.docx` — 作业要求原文（必做 + 选做）
 - `results/` — 全部实验产物
   - `baseline/`、`exp4_sig_matched/`、`exp4_sig_mismatch/`、`exp5_D_extra_sigmoid/`：每 epoch 固定噪声网格图 + `metrics.json`
-  - `loss_curves.png`、`quality_curves.png`、`interp_pair0..2.png`、`summary.json`
+  - `baseline_loss_curve.png`、`loss_curves.png`、`exp5_loss_compare.png`、`exp8_baseline_3curves.png`、`quality_curves.png`
+  - `interp_pair0..2.png`、`summary.json`
 
 ## 实验一览
 
@@ -33,12 +34,12 @@
 | 5 | D 加多余 Sigmoid + BCEWithLogitsLoss | 报告·实验5 |
 | 6 | 无（训练循环规范审查 + 修正代码） | 报告·实验6 |
 | 7 | 无（固定噪声多样性检测） | 报告·实验7 |
-| 8 | 无（D/G loss + 质量代理三条曲线） | 报告·实验8 |
+| 8 | 无（基线 D/G loss + 质量代理三曲线解读） | 报告·实验8 |
 | 选做D | 基线终态 G 隐空间线性插值 | 报告·选做D |
 
 ## 复现
 
 ```bash
-python3 run_dcgan.py --tag baseline --epochs 10 --batch 128   # 本地（建议 GPU）
-python3 prep_analysis.py results                               # 产物后处理
+python3 run_dcgan.py --tag baseline --epochs 10 --batch 128   # 本地（自动检测 CUDA/CPU）
+python3 prep_analysis.py results                               # 优先复用 summary.json 重绘图表；含 PyTorch 与 --recompute 时自动训练质量分类器并重算指标
 ```
