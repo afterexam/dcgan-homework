@@ -13,7 +13,7 @@
 ## 仓库结构
 
 - `dcgan_mnist.py` — 作业配套原始源码
-- `kaggle_kernel.py` — 本次全套实验的 Kaggle kernel 脚本（[在线版本](https://www.kaggle.com/code/retgry/dcgan-homework-experiments)，私有）
+- `kaggle_kernel.py` — 本次全套实验的 Kaggle kernel 脚本（[在线版本](https://www.kaggle.com/code/retgry/dcgan-homework-experiments)，公开）
 - `run_dcgan.py` — 本地可复现运行入口（支持 --tag / --resume 断点续跑）
 - `prep_analysis.py` — 产物后处理：多样性/质量曲线、loss 曲线、选做D 插值网格
 - `DCGAN作业实验报告.docx` — 汇总报告（必做 1–8 + 选做D）
